@@ -19,6 +19,7 @@ print(sales.loc[lowest_cost])
 
 average_cost = sales["cost"].mean()
 
+# Use 50,000 as a benchmark to evaluate average cost.
 cost_threshold = 50000
 
 if average_cost > cost_threshold:
@@ -27,7 +28,9 @@ else:
     print("Average cost is below the threshold.")
 
 print("Findings Summary")
-print("The dataset contains 1,000 sales records from multiple countries.")
-print("Average cost was analyzed across countries.")
-print("The highest and lowest cost records were identified.")
-print("These findings describe this dataset only.")
+print("The dataset contains 1,000 sales records with no missing values.")
+print("The average cost is 94,369.31.")
+print("The average order value is 113,361.74 EUR.")
+print("Luxembourg has the highest average cost.")
+print("Denmark has the lowest average cost.")
+print("These findings are limited to the 2019-2020 dataset.")
