@@ -1,14 +1,14 @@
 import pandas as pd
 
 sales = pd.read_csv("data/Sales-Export_2019-2020.csv")
-
+sales.columns = sales.columns.str.strip().str.replace(" ", "_")
+sales["order_value_EUR"] = sales["order_value_EUR"].str.replace(",", "").astype(float)
 print(sales.shape)
 print(sales.dtypes)
 print(sales.columns)
 print(sales.head())
 print(sales.isna().sum())
-print(sales["cost"].agg(["count", "mean", "median", "min", "max", "std"]))
-
+print(sales[["cost", "order_value_EUR"]].agg(["count", "mean", "median", "min", "max", "std"]))
 print(sales.groupby("country")["cost"].mean())
 
 highest_cost = sales["cost"].idxmax()
