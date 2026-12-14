@@ -10,9 +10,10 @@ print(sales.head())
 print(sales.isna().sum())
 print(sales[["cost", "order_value_EUR"]].agg(["count", "mean", "median", "min", "max", "std"]))
 print(sales.groupby("country")["cost"].mean())
-
+print(sales.groupby("country")["cost"].sum())
 highest_cost = sales["cost"].idxmax()
 print(sales.loc[highest_cost])
+print(sales.nlargest(5, "cost"))
 
 lowest_cost = sales["cost"].idxmin()
 print(sales.loc[lowest_cost])
